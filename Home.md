@@ -10,8 +10,4 @@ Some more background:
 3. [Firmata-based communication](https://github.com/mfp20/klipper-ng/wiki/Firmata-based-communication), about the Firmata communication protocol part.
 4. [3D printer host application](https://github.com/mfp20/klipper-ng/wiki/3D-printer-host-application), about the Python host application part.
 
-And foreground:
-
-1. [Roadmap](https://github.com/mfp20/klipper-ng/wiki/Roadmap)
-
-More love to the documentation as soon as I'll complete this roadmap.
+More love for the documentation as soon as I'll have completed this [roadmap](https://github.com/mfp20/klipper-ng/wiki/Roadmap).
