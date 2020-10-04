@@ -9,3 +9,9 @@ Some more background:
 2. [General purpose firmware](https://github.com/mfp20/klipper-ng/wiki/A-general-purpose-firmware), about the C/C++ firmware part.
 3. [Firmata-based communication](https://github.com/mfp20/klipper-ng/wiki/Firmata-based-communication), about the Firmata communication protocol part.
 4. [3D printer host application](https://github.com/mfp20/klipper-ng/wiki/3D-printer-host-application), about the Python host application part.
+
+And foreground:
+
+1. [Roadmap](https://github.com/mfp20/klipper-ng/wiki/Roadmap)
+
+More love to the documentation as soon as I'll complete this roadmap.
