@@ -23,21 +23,3 @@ This scheduler allows to schedule events in the future, in order to workaround s
 The modular architecture allows to easily replace this scheduler (and any other part) for different use cases. Once removed the arduinish mud in its HAL, it could fit the role.
 Being C++ makes it too heavy for tiny MCUs with microseconds precision realtime needs; but it can be rewritten in plain-C at later stage to improve performance.
 That bloody Arduino-thing instructed thounsands of developers to not care of computing constraints on tiny MCUs... [O tempora, O mores](https://en.wikipedia.org/wiki/O_tempora,_o_mores!)... 
-
-* **Firmata-based communication**. Another thing I didn't like of Klipper original firmware was the custom communication protocol.
-I didn't evaluate its performance or other technical details; my simple assumption is: we people are living in the post-communication era, 
-when every single and all inches of the communication dimension have been explored, 
-it's simply impossible to not have a protocol already standardized, evaluated, exploited, somewhere, by someone, before. 
-Just dig in IETF RFC archive, you'll find plenty. Then there are a few thounsands more archives to dig in. 
-Why the hell to make, use, and spread any new proprietary protocol? Do you speak Esperanto?
-By coincidence I've spotted Firmata and found pretty smart to use the MIDI protocol as a reference: 
-MIDI is mature and computationally-cheap (dates back to 1981! 1MHz MCUs were a dream!); sound applications have similar latency (strict) requirements, 
-sound equipment and cables have been manhandled by beafy workers for ages, 
-the amount of Firmata-projects seen around let me think there have been a decent amount of interest and adoption, 
-and ConfigurableFirmata was an easy drop in Firmata implementation readily available on Github. So I adopted Firmata too. Blindly, to spare time.
-
-* **3D printer host application**. So, here we are: from my perspective, a 3D printer host application loosely based on the original Klippy (Klipper's host application) is the first natural application to work in pair with my general purpose firmware, as I need both!
-This code base and Klippy's one are pretty far each other, but Klipper architecture's awesomeness is here too; the value added are my bugs.
-For **more details about the past** start from this [issue on Klipper's tracker](https://github.com/KevinOConnor/klipper/issues/2683) 
-and do the seahorse (walk backward the links in there!) or the salmon (swim up the text river using the links in there!).
-For **more details about the future** instead, check [the roadmap in the wiki](https://github.com/mfp20/klipper-ng/wiki/Roadmap).
