@@ -1,11 +1,18 @@
 So, here we are: from my perspective, a 3D printer host application loosely based on the original Klippy (Klipper's host application) is the first natural application to work in pair with my general purpose firmware, as I need both!
 
-This code base and Klippy's one are pretty far each other, but Klipper architecture's awesomeness is here too; the value added are my bugs.
+This code base and Klippy's one are pretty far from each other, but Klipper architecture's awesomeness is here too; the value added are my bugs.
 
-For **more details about the past** start from this [issue on Klipper's tracker](https://github.com/KevinOConnor/klipper/issues/2683) 
+To get **more details about the past** start from this [issue on Klipper's tracker](https://github.com/KevinOConnor/klipper/issues/2683) 
 and do the seahorse (walk backward the links in there!) or the salmon (swim up the text river using the links in there!).
 
-For **more details about the future** instead, check [the roadmap in the wiki](https://github.com/mfp20/klipper-ng/wiki/Roadmap).
+To get **more details about the future** instead, check [the roadmap in the wiki](https://github.com/mfp20/klipper-ng/wiki/Roadmap).
 
-Original Klippy had all the kinematics written in C to make it faster, and wrapped using CFFI. The C support code was in a subfolder named 'chelper'. Klippy-ng doesn't have a printer-specific firmware (ie: a firmware that control 'steppers'); it relies on a general purpose MCU firmware (ie: a firmware that timely generates pulses on pins, without any knowledge about being controlling a stepper or something else on those pins) and because of this some more load is moved on the host computer. The backside of the medal is that latency may increase.
-To balance this latency I created a C-written libknp (klipper-ng protocol library) that fill the gap between klippy and the general purpose firmware. In this way the extra load is C-based and the awesome speed of original Klipper will (hopefully) be a thing for Klipper-ng too.
+Original Klippy had all the kinematics written in C to make it faster, and wrapped using CFFI to inject C-code into Python. The C support code was in a subfolder named 'chelper'. Klippy-ng doesn't have a printer-specific firmware, ie: a firmware that control 'steppers' using specific logic; it relies on a general purpose MCU firmware instead, ie: a firmware that timely generates pulses on pins, without any knowledge about being controlling a stepper or something else. Because of this, the missing logic to go from 'pins' to 'steppers' must be somewhere else: some more load is moved to the host computer. The backside of the medal: latency between computing pulses and execute them may increase.
+
+To overcome this added latency I tried to speed up things on the host side by moving more logic into the C part of klippy. I created a **C-written libknp (klipper-ng protocol library)** to fill the gap between klippy and the general purpose firmware.
+
+Libknp is composed of 3 libraries: hal (hardware abstraction library), protocol (the midi/firmata derived communication protocol), printer (printer-specific logic).
+
+All of the four libraries are pure-C and built as static objects (xxx.a) first, dynamic (xxx.so) python modules then; each of them have their versioning symbols. It should make the things easier to test/update/upgrade both the firmware on the MCU (klipper-ng) and the host application (klippy-ng). As well as make the code (ie: firmware, hal and protocol) re-usable for different projects; and make easier to write advanced clients using different platforms, ex: to make an android GUI (or a Qt desktop GUI) to control the printer, instead of being limited to a python interpreter on a linux host to open a socket to hook Octoprint.
+
+Currently the code is pretty naive so performance won't shine. It is done on purpose. I still need to figure out some of the complexity involved; once the code will move the toolhead with correct timing, using the smallest hardware platform (ie: AVR), I'll have both the complete picture and the development tools in place (Makefile, CFFI, glue scripts, test scripts, and so on). Then I'll refactor the whole thing to make it as fast as I can. Hopefully some C/Python pro will step up to take the lead... 
