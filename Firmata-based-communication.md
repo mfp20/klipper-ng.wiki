@@ -13,5 +13,5 @@ and ConfigurableFirmata was an easy drop in Firmata implementation readily avail
 
 So I adopted Firmata too. Blindly, to spare time.
 
-Soon after dropping in ConfigurableFirmata I realized that the project seems abandoned or alike, and the protocol was a bit messy.
-So I refactored the protocol itself to make it a bit more tidy, named just 'protocol' and set the version number to 3.0 (as it isn't Firmata compatible any more, but still keeps the MIDI mimic). Currently it includes all the Firmata published features but using completely different event codes. At the same time I wrote my implementation in pure C in order to avoid the extra load C++ usually adds.
+Soon after dropping in ConfigurableFirmata I realized the project seems abandoned or alike, and the protocol was a bit messy.
+So I refactored the protocol itself to make it a bit more tidy, named just 'protocol' and set the version number to 3.0 (as it isn't Firmata compatible any more, but still keeps the MIDI mimic). Currently it includes all the Firmata published features but using completely different event codes; and a CRC8 byte at the end of evey event message, to make life easier to DIYers. At the same time I wrote my implementation in pure C in order to avoid the extra load C++ usually adds.
