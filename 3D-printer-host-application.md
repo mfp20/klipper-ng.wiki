@@ -5,7 +5,7 @@ This code base and Klippy's one are pretty far from each other, but Klipper arch
 To get **more details about the past** start from this [issue on Klipper's tracker](https://github.com/KevinOConnor/klipper/issues/2683) 
 and do the seahorse (walk backward the links in there!) or the salmon (swim up the text river using the links in there!).
 
-To get **more details about the future** instead, check [the roadmap in the wiki](https://github.com/mfp20/klipper-ng/wiki/Roadmap).
+To get **more details about the future** instead, check [the roadmap in the wiki](https://github.com/mfp20/klipper-ng/wiki/Roadmap) or the [features list](https://github.com/mfp20/klipper-ng/wiki/Features). On both pages you can click on links to reach the single issues and figure out the current status of the individual feature.
 
 Original Klippy had all the kinematics written in C to make it faster, and wrapped using CFFI to inject C-code into Python. The C support code was in a subfolder named 'chelper'. Klippy-ng doesn't have a printer-specific firmware, ie: a firmware that control 'steppers' using specific logic; it relies on a general purpose MCU firmware instead, ie: a firmware that timely generates pulses on pins, without any knowledge about being controlling a stepper or something else. Because of this, the missing logic to go from 'pins' to 'steppers' must be somewhere else: some more load is moved to the host computer. The backside of the medal: latency between computing pulses and execute them may increase.
 
