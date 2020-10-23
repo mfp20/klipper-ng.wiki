@@ -11,7 +11,7 @@ Original Klippy had all the kinematics written in C to make it faster, and wrapp
 
 To overcome this added latency I tried to speed up things on the host side by moving more logic into the C part of klippy. I created a **C-written libknp (klipper-ng protocol library)** to fill the gap between klippy and the general purpose firmware.
 
-Libknp is composed of 3 libraries: hal (hardware abstraction library), protocol (the midi/firmata derived communication protocol), printer (printer-specific logic). Printer will probably have sub-libraries too (ex: to change motion details, like acceleration for steppers).
+Libknp is composed of 3 libraries: hal (hardware abstraction library), protocol (the midi/firmata derived communication protocol), printer (printer-specific logic/math). Printer will probably have sub-libraries too (ex: to change motion details, like acceleration for steppers).
 
 All of the four libraries are pure-C and built as static objects (xxx.a) first, dynamic (xxx.so) python modules then; each of them have their versioning symbols. It should make the things easier to test/update/upgrade both the firmware on the MCU (klipper-ng) and the host application (klippy-ng). It should be way more dynamic than Klipper's 'extras' plugins system; as the C-code packed in a dynamic library can be loaded and unloaded at runtime without the need to restart the app (ex: to change acceleration model or stepper driver parameters): it is possible to pause the print, change the acceleration model (or set it to 'silent mode', or upgrade host/firmware) and resume the print.
 
