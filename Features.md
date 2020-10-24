@@ -10,12 +10,19 @@ More a wishlist than a features list. Click on the link (if any) to figure out t
 * Pause/resume anytime.
 
 #### Hardware support:
-* Complex topologies: multiple instruments per toolhead, multiple toolheads per carriage, multiple carriages per axis, multiple rails per carriage, multiple steppers per rail, multiple endstops per stepper. Multiple.
-* Endstop support. Trigger reporting to the host software.
-* Well-known, user defined, and generic, thermistor support.
+* target hosts: any linux system with a USB port and python interpreter.
+* target mcu boards:
+  * simulinux: a linux console binary to simulate an MCU via a local socket file.
+  * linux: any linux system with GPIOs (ex: rpi, odroid, ...).
+  * generic328p: any atmel328p based board (ref: Arduino Nano).
+  * melzi/sanguino: atmega644/atmega1284 3d printer based board.
+  * mksgenl: atmega2560 based 3d printer board.
 * Up to 8 steppers per board.
 * Up to 16 ADC per board.
 * PWM on any pin.
+* Complex topologies: multiple instruments per toolhead, multiple toolheads per carriage, multiple carriages per axis, multiple rails per carriage, multiple steppers per rail, multiple endstops per stepper. Multiple.
+* Endstop support. Trigger reporting to the host software.
+* Well-known, user defined, and generic, thermistor support.
 
 #### Kinematics support:
 * Cartesian
@@ -24,10 +31,10 @@ More a wishlist than a features list. Click on the link (if any) to figure out t
 * SCARA
 
 #### Movement support:
+* Look ahead.
 * Acceleration support.
 * Path planning.
 * Trajectory smoothing.
-* Look ahead.
 
 #### GCODE support:
 * Metric (mm) and imperial (inches) systems.
@@ -54,14 +61,3 @@ More a wishlist than a features list. Click on the link (if any) to figure out t
 * Filament Width Sensor support
 * Filament Runout Sensor support
 * Servo support
-
-#### Target hosts:
-* any linux system with a USB port and python interpreter.
-
-#### Target boards:
-* simulinux: a linux console binary to simulate an MCU via a local socket file.
-* linux: any linux system with GPIOs (ex: rpi, odroid, ...).
-* generic328p: any atmel328p based board (ref: Arduino Nano).
-* melzi/sanguino: atmega644/atmega644p/atmega1284p 3d printer based board.
-* mksgenl: atmega2560 based 3d printer board.
-* ...
