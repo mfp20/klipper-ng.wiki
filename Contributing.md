@@ -1,8 +1,0 @@
-I don't really plan to cope with other people, but feel free to open issues in the issue tracker in order to communicate with me.
-Any advice, help offer, criticism are welcome. Just don't expect a fast reply or constant communication. I might be writing 10 messages in a row within 2 hours, then disappear for months, or even never reply. I apologize in advance.
-
-I prefer to not talk with people in order to have more time for development. And I'd like to figure out what all those project management tools are about. I've been using Track, Redmine and plenty others in the past; but all for short periods of time. And still don't get the point of using those. 
-
-Once I've seen an old BW video taking a Buddhist monk meditating in front of crowd of westeners; those guys&gals were making questions and ... well ... all that questioning really pissed off the monk (and being able to see it means that he temporarily failed his existence!!!). It looks to me that using those tools it is like questioning the monk, instead of simply ... being, together and alone, at the same time.
-
-So, if you want to do this thing together with me. Don't waste your time talking. Just do it. Pick an open issue or whatever you think is good for you, and do it. The goals are pretty simple: to make work both the firmware and the host application, in order to have a general purpose firmware and a 3D Printer control software that can talk to that remote firmware. By looking at the code you can get more details. Git (and its distributed model) will do the coordination work. And I'll eventually solve any merge issues may arise because we are working on the same piece of code at the same time.
